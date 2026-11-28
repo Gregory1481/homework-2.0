@@ -28,13 +28,15 @@
 function calculateFinalPrice(basePrice, discountPercent, taxRate) {
   const discountAmount = basePrice * (discountPercent / 100);
   const discountedPrice = basePrice - discountAmount;
-  const taxAmount = discountedPrice * (taxRate / 100);
+  const taxAmount = discountedPrice * taxRate;
   const finalPrice = discountedPrice + taxAmount;
 
   return finalPrice;
 }
 
-console.log(calculateFinalPrice(1000, 10, 20));
+// Проверка
+console.log(calculateFinalPrice(100, 10, 0.2)); // 108
+console.log(calculateFinalPrice(100, 10, 0)); // 90
 
 // Задача 2
 function checkAccess(username, password) {
