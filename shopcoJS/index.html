@@ -10,6 +10,8 @@
     />
     <title>shop.co</title>
     <link rel="stylesheet" href="./css/index.css" />
+    <link rel="stylesheet" href="./css/blocks/burger.css" />
+    <link rel="stylesheet" href="./css/blocks/menu.css" />
     <link rel="stylesheet" href="./css/blocks/reviews.css" />
     <link rel="stylesheet" href="./css/blocks/footer.css" />
     <link rel="stylesheet" href="./css/blocks/order-modal.css" />
@@ -36,40 +38,19 @@
         <button
           class="header__burger burger"
           id="burger-toggle"
+          type="button"
           aria-label="Открыть меню"
           aria-expanded="false"
           aria-controls="header__menu"
         >
           <span class="burger__icon-menu">
-            <svg
-              width="24"
-              height="16"
-              viewBox="0 0 24 16"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M1 1H23M1 8H23M1 15H23"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              />
+            <svg width="26" height="18" viewBox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2 2H24M2 9H24M2 16H24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
             </svg>
           </span>
           <span class="burger__icon-cross">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M1 1L15 15M1 15L15 1"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              />
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 3L19 19M19 3L3 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
             </svg>
           </span>
         </button>
@@ -81,12 +62,14 @@
           id="header__menu"
           aria-label="Главное меню"
         >
-          <button class="menu__close" id="menu-close" aria-label="Закрыть меню">
-            ✕
-          </button>
           <ul class="menu__list">
-            <li class="menu__item menu__item--dropdown">
-              <a class="menu__link" href="#">
+            <li class="menu__item menu__item--dropdown" data-dropdown>
+              <button
+                class="menu__link menu__toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="submenu-shop"
+              >
                 Магазин
                 <img
                   class="menu__arrow"
@@ -94,16 +77,23 @@
                   alt=""
                   aria-hidden="true"
                 />
-              </a>
+              </button>
+              <ul class="menu__submenu" id="submenu-shop">
+                <li><a class="menu__sublink" href="#new-arrivals">Футболки</a></li>
+                <li><a class="menu__sublink" href="#new-arrivals">Рубашки</a></li>
+                <li><a class="menu__sublink" href="#new-arrivals">Джинсы</a></li>
+                <li><a class="menu__sublink" href="#new-arrivals">Шорты</a></li>
+                <li><a class="menu__sublink" href="#styles">Стили одежды</a></li>
+              </ul>
             </li>
             <li class="menu__item">
-              <a class="menu__link" href="#">Скидки</a>
+              <a class="menu__link" href="#top-sellers">Скидки</a>
             </li>
             <li class="menu__item">
-              <a class="menu__link" href="#">Новые поступления</a>
+              <a class="menu__link" href="#new-arrivals">Новые поступления</a>
             </li>
             <li class="menu__item">
-              <a class="menu__link" href="#">Бренды</a>
+              <a class="menu__link" href="#brands">Бренды</a>
             </li>
           </ul>
         </nav>
@@ -200,7 +190,7 @@
           />
         </div>
       </section>
-      <section class="brands">
+      <section class="brands" id="brands">
         <div class="container brands__container">
           <ul class="brands__list">
             <li class="brands__item">
@@ -229,7 +219,7 @@
           </ul>
         </div>
       </section>
-      <section class="products">
+      <section class="products" id="new-arrivals">
         <div class="container">
           <div class="products__block">
             <h2 class="products__title">Новые поступления</h2>
@@ -344,7 +334,7 @@
             <a class="products__more" href="#">Посмотреть всё</a>
           </div>
           <hr class="products__divider" />
-          <div class="products__block">
+          <div class="products__block" id="top-sellers">
             <h2 class="products__title">Лидеры продаж</h2>
             <ul class="products__list">
               <li class="product-card">
@@ -454,7 +444,7 @@
           </div>
         </div>
       </section>
-      <section class="dress-style">
+      <section class="dress-style" id="styles">
         <div class="container">
           <div class="dress-style__box">
             <h2 class="dress-style__title">Выбери свой стиль</h2>
@@ -858,98 +848,9 @@
         </div>
       </div>
     </footer>
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const topBar = document.getElementById("top-bar");
-        const topBarClose = document.getElementById("top-bar-close");
-        if (topBar && topBarClose) {
-          topBarClose.addEventListener("click", () => {
-            topBar.classList.add("top-bar--hidden");
-          });
-        }
-
-        const burgerToggle = document.getElementById("burger-toggle");
-        const menuClose = document.getElementById("menu-close");
-        const menu = document.getElementById("header__menu");
-
-        if (burgerToggle && menu && menuClose) {
-          burgerToggle.addEventListener("click", () => {
-            menu.classList.add("header__menu--open");
-            burgerToggle.classList.add("burger--open");
-            burgerToggle.setAttribute("aria-expanded", "true");
-          });
-
-          menuClose.addEventListener("click", () => {
-            menu.classList.remove("header__menu--open");
-            burgerToggle.classList.remove("burger--open");
-            burgerToggle.setAttribute("aria-expanded", "false");
-          });
-        }
-      });
-    </script>
-
+    <script src="./js/header.js" defer></script>
     <script src="./js/reviews-carousel.js" defer></script>
-
-    <!-- Форма подписки -->
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const form = document.getElementById("newsletter-form");
-        const message = document.getElementById("newsletter-message");
-        if (!form || !message) return;
-        let timer;
-        form.addEventListener("submit", (e) => {
-          e.preventDefault();
-          message.textContent =
-            "Спасибо, что вы с нами! Мы очень рады вам и будем радовать вас новыми коллекциями ♥";
-          message.hidden = false;
-          form.reset();
-          clearTimeout(timer);
-          timer = setTimeout(() => {
-            message.hidden = true;
-          }, 8000);
-        });
-      });
-    </script>
-
-    <!-- Окно «Заявка на заказ» -->
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const modal = document.getElementById("order-modal");
-        const openBtn = document.getElementById("order-open");
-        const closeBtn = document.getElementById("order-close");
-        const form = document.getElementById("order-form");
-        const success = document.getElementById("order-success");
-        if (!modal || !openBtn || !form) return;
-
-        let timer;
-        const reset = () => {
-          clearTimeout(timer);
-          form.reset();
-          form.hidden = false;
-          success.hidden = true;
-          document.documentElement.style.overflow = "";
-        };
-
-        openBtn.addEventListener("click", (e) => {
-          e.preventDefault();
-          reset();
-          modal.showModal();
-          document.documentElement.style.overflow = "hidden";
-        });
-        closeBtn.addEventListener("click", () => modal.close());
-        modal.addEventListener("click", (e) => {
-          if (e.target === modal) modal.close(); // клик по затемнению
-        });
-        modal.addEventListener("close", reset);
-
-        form.addEventListener("submit", (e) => {
-          e.preventDefault();
-          if (!form.reportValidity()) return;
-          form.hidden = true;
-          success.hidden = false;
-          timer = setTimeout(() => modal.close(), 3000);
-        });
-      });
-    </script>
+    <script src="./js/newsletter.js" defer></script>
+    <script src="./js/order-modal.js" defer></script>
   </body>
 </html>
